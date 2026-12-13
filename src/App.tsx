@@ -161,7 +161,13 @@ function App() {
   const { pathname } = location
   const reducedMotion = useReducedMotion()
   const [showIntro, setShowIntro] = useState(() => {
-    return window.localStorage.getItem('christmas-world-intro') !== 'skipped'
+    const isMainPage =
+      window.location.pathname ===
+      (import.meta.env.BASE_URL === '/' ? '/' : import.meta.env.BASE_URL)
+    return (
+      isMainPage &&
+      window.localStorage.getItem('christmas-world-intro') !== 'skipped'
+    )
   })
 
   const finishIntro = () => {
