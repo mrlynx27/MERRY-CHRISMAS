@@ -37,6 +37,10 @@ const routeMessages: Record<string, string> = {
   '/my-world': 'Bienvenue dans ton petit univers !',
   '/games': 'Prêt à relever un défi ?',
   '/community': 'Découvrons les créations des autres !',
+  '/christmas-world': 'Explore ce village de Noël !',
+  '/magic-gifts': 'Choisis un cadeau mystérieux !',
+  '/north-star': 'Dépose ton vœu sous l’étoile !',
+  '/santa-secret': 'Bienvenue dans mon atelier secret !',
 }
 
 function getInitialBubble(pathname: string) {

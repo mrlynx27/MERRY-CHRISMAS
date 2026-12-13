@@ -4,13 +4,10 @@ export type NavigationItem = {
 }
 
 export const navigationItems: NavigationItem[] = [
-  { label: 'Accueil', path: '/' },
-  { label: 'Explorer', path: '/explore' },
-  { label: 'Mon monde', path: '/my-world' },
-  { label: 'Cadeaux', path: '/gifts' },
-  { label: 'Studio', path: '/studio' },
-  { label: 'Jeux', path: '/games' },
-  { label: 'Communauté', path: '/community' },
+  { label: 'CHRISTMAS WORLD', path: '/' },
+  { label: 'MAGIC GIFTS', path: '/magic-gifts' },
+  { label: 'NORTH STAR', path: '/north-star' },
+  { label: "SANTA'S SECRET", path: '/santa-secret' },
 ]
 
 export const utilityItems: NavigationItem[] = [

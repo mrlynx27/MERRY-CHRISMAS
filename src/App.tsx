@@ -22,6 +22,7 @@ import { SectionPage } from './pages/SectionPage'
 import { AudioControl } from './components/AudioControl'
 import { AudioInteractionBridge } from './components/AudioInteractionBridge'
 import { MagicAtmosphere } from './components/MagicAtmosphere'
+import { ExperiencePage } from './pages/ExperiencePage'
 
 type SectionConfig = {
   title: string
@@ -218,7 +219,12 @@ function App() {
           transition={{ duration: reducedMotion ? 0 : 0.28 }}
         >
           <Routes location={location}>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={<ExperiencePage experience="christmas-world" />} />
+            <Route path="/christmas-world" element={<ExperiencePage experience="christmas-world" />} />
+            <Route path="/magic-gifts" element={<ExperiencePage experience="magic-gifts" />} />
+            <Route path="/north-star" element={<ExperiencePage experience="north-star" />} />
+            <Route path="/santa-secret" element={<ExperiencePage experience="santa-secret" />} />
+            <Route path="/legacy-home" element={<HomePage />} />
             <Route path="/gifts" element={<GiftRoomPage />} />
             <Route path="/advent-calendar" element={<AdventCalendarPage />} />
             <Route path="/studio" element={<StudioLandingPage />} />
