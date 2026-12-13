@@ -4,6 +4,7 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  base: process.env.GITHUB_PAGES === 'true' ? '/MERRY-CHRISMAS/' : '/',
   test: {
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',

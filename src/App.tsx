@@ -11,6 +11,8 @@ import { AdventCalendarPage } from './pages/AdventCalendarPage'
 import { StudioLandingPage } from './pages/StudioLandingPage'
 import { CardDesignerPage } from './pages/CardDesignerPage'
 import { MessageGeneratorPage } from './pages/MessageGeneratorPage'
+import { WallpaperGeneratorPage } from './pages/WallpaperGeneratorPage'
+import { AvatarCreatorPage } from './pages/AvatarCreatorPage'
 import { MyChristmasHousePage } from './pages/MyChristmasHousePage'
 import { ChristmasGamesPage } from './pages/ChristmasGamesPage'
 import { ProfilePage } from './pages/ProfilePage'
@@ -177,6 +179,8 @@ function App() {
         <Route path="/studio" element={<StudioLandingPage />} />
         <Route path="/studio/cards" element={<CardDesignerPage />} />
         <Route path="/studio/messages" element={<MessageGeneratorPage />} />
+        <Route path="/studio/wallpapers" element={<WallpaperGeneratorPage />} />
+        <Route path="/studio/avatars" element={<AvatarCreatorPage />} />
         <Route path="/my-world" element={<MyChristmasHousePage />} />
         <Route path="/games" element={<ChristmasGamesPage />} />
         <Route path="/profile" element={<ProfilePage />} />
