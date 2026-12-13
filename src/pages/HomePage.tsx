@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Gift, Sparkles, TreePine } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { ChristmasCountdown } from '../components/ChristmasCountdown'
@@ -27,12 +28,46 @@ const features = [
 
 export function HomePage() {
   const reducedMotion = useReducedMotion()
+  const [secretFound, setSecretFound] = useState(false)
+  const secretTimeout = useRef<number | undefined>(undefined)
+
+  useEffect(
+    () => () => {
+      if (secretTimeout.current) window.clearTimeout(secretTimeout.current)
+    },
+    [],
+  )
+
+  const revealSecret = () => {
+    setSecretFound(true)
+    if (secretTimeout.current) window.clearTimeout(secretTimeout.current)
+    secretTimeout.current = window.setTimeout(() => setSecretFound(false), 3_200)
+  }
 
   return (
     <>
       <section className="hero">
         <Snowfall />
         <div className="hero__aurora" />
+        <button
+          className={`hero__secret ${secretFound ? 'hero__secret--active' : ''}`}
+          type="button"
+          aria-label="Révéler une étoile magique"
+          data-audio-effect="magic"
+          onClick={revealSecret}
+        >
+          <span />
+        </button>
+        {secretFound && (
+          <motion.p
+            className="hero__secret-message"
+            initial={{ opacity: 0, y: reducedMotion ? 0 : 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            role="status"
+          >
+            La magie était ici, juste devant toi.
+          </motion.p>
+        )}
         <motion.div
           className="hero__content"
           initial={{ opacity: 0, y: reducedMotion ? 0 : 24 }}
@@ -72,9 +107,23 @@ export function HomePage() {
         </div>
       </section>
 
-      <ChristmasCountdown />
+      <motion.div
+        initial={{ opacity: 0, y: reducedMotion ? 0 : 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: reducedMotion ? 0 : 0.55 }}
+      >
+        <ChristmasCountdown />
+      </motion.div>
 
-      <section className="feature-grid" aria-labelledby="feature-title">
+      <motion.section
+        className="feature-grid"
+        aria-labelledby="feature-title"
+        initial={{ opacity: 0, y: reducedMotion ? 0 : 22 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.18 }}
+        transition={{ duration: reducedMotion ? 0 : 0.65 }}
+      >
         <div className="section-heading">
           <p className="eyebrow">Commence ton voyage</p>
           <h2 id="feature-title">Trois portes vers la magie</h2>
@@ -95,7 +144,7 @@ export function HomePage() {
             </Link>
           ))}
         </div>
-      </section>
+      </motion.section>
     </>
   )
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { Footer } from './components/Footer'
 import { Intro } from './components/Intro'
@@ -21,6 +21,7 @@ import { NotFoundPage } from './pages/NotFoundPage'
 import { SectionPage } from './pages/SectionPage'
 import { AudioControl } from './components/AudioControl'
 import { AudioInteractionBridge } from './components/AudioInteractionBridge'
+import { MagicAtmosphere } from './components/MagicAtmosphere'
 
 type SectionConfig = {
   title: string
@@ -156,7 +157,9 @@ function ScrollToTop() {
 }
 
 function App() {
-  const { pathname } = useLocation()
+  const location = useLocation()
+  const { pathname } = location
+  const reducedMotion = useReducedMotion()
   const [showIntro, setShowIntro] = useState(() => {
     return window.localStorage.getItem('christmas-world-intro') !== 'skipped'
   })
@@ -166,6 +169,27 @@ function App() {
     setShowIntro(false)
   }
 
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem('christmas-world-settings')
+      if (stored) {
+        const settings = JSON.parse(stored) as {
+          snow?: string
+          reducedMotion?: boolean
+        }
+        if (settings.snow) document.documentElement.dataset.snow = settings.snow
+        if (typeof settings.reducedMotion === 'boolean') {
+          document.documentElement.dataset.reducedMotion =
+            String(settings.reducedMotion)
+        }
+      }
+    } catch {
+      document.documentElement.dataset.reducedMotion = String(
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      )
+    }
+  }, [])
+
   return (
     <>
       <AnimatePresence>
@@ -174,37 +198,48 @@ function App() {
       <Navbar />
       <AudioInteractionBridge />
       <AudioControl />
+      <MagicAtmosphere />
       <LynxMascot key={pathname} />
       <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/gifts" element={<GiftRoomPage />} />
-        <Route path="/advent-calendar" element={<AdventCalendarPage />} />
-        <Route path="/studio" element={<StudioLandingPage />} />
-        <Route path="/studio/cards" element={<CardDesignerPage />} />
-        <Route path="/studio/messages" element={<MessageGeneratorPage />} />
-        <Route path="/studio/wallpapers" element={<WallpaperGeneratorPage />} />
-        <Route path="/studio/avatars" element={<AvatarCreatorPage />} />
-        <Route path="/my-world" element={<MyChristmasHousePage />} />
-        <Route path="/games" element={<ChristmasGamesPage />} />
-        <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/settings" element={<SettingsPage />} />
-        {Object.entries(sections).map(([path, config]) => (
-          <Route
-            key={path}
-            path={path}
-            element={
-              <SectionPage
-                title={config.title}
-                eyebrow={config.eyebrow}
-                description={config.description}
-                actions={config.actions}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={pathname}
+          initial={{ opacity: 0, y: reducedMotion ? 0 : 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: reducedMotion ? 0 : -8 }}
+          transition={{ duration: reducedMotion ? 0 : 0.28 }}
+        >
+          <Routes location={location}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/gifts" element={<GiftRoomPage />} />
+            <Route path="/advent-calendar" element={<AdventCalendarPage />} />
+            <Route path="/studio" element={<StudioLandingPage />} />
+            <Route path="/studio/cards" element={<CardDesignerPage />} />
+            <Route path="/studio/messages" element={<MessageGeneratorPage />} />
+            <Route path="/studio/wallpapers" element={<WallpaperGeneratorPage />} />
+            <Route path="/studio/avatars" element={<AvatarCreatorPage />} />
+            <Route path="/my-world" element={<MyChristmasHousePage />} />
+            <Route path="/games" element={<ChristmasGamesPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            {Object.entries(sections).map(([path, config]) => (
+              <Route
+                key={path}
+                path={path}
+                element={
+                  <SectionPage
+                    title={config.title}
+                    eyebrow={config.eyebrow}
+                    description={config.description}
+                    actions={config.actions}
+                  />
+                }
               />
-            }
-          />
-        ))}
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+            ))}
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </motion.div>
+      </AnimatePresence>
       <Footer />
     </>
   )
