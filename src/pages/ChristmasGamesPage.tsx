@@ -55,7 +55,7 @@ function CatchGame() {
       <div className="game-panel__hud">
         <span><Gift /> Score : {score}</span>
         <span><Clock3 /> Temps : {time}s</span>
-        <button type="button" onClick={start}><RotateCcw /> Recommencer</button>
+        <button type="button" data-audio-effect="confirm" onClick={start}><RotateCcw /> Recommencer</button>
       </div>
       <div className="catch-zone">
         {!playing && time === 0 && <p>Temps écoulé — score final : {score}</p>}
@@ -72,7 +72,7 @@ function CatchGame() {
           </button>
         )}
       </div>
-      {!playing && <button className="button button--primary" type="button" onClick={start}>Démarrer</button>}
+      {!playing && <button className="button button--primary" type="button" data-audio-effect="confirm" onClick={start}>Démarrer</button>}
     </section>
   )
 }

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Gift, History, Sparkles } from 'lucide-react'
 import { surprises, type Surprise } from '../data/surprises'
 import { selectSurprise } from '../lib/giftSelection'
+import { christmasAudio } from '../lib/audio'
 
 const STORAGE_KEY = 'christmas-world-gift-history'
 
@@ -26,6 +27,7 @@ export function GiftRoomPage() {
     const selected = selectSurprise(history, current?.id)
     window.setTimeout(() => {
       setCurrent(selected)
+      christmasAudio.playEffect('sparkle')
       setHistory((previous) => {
         const next = previous.includes(selected.id)
           ? previous
@@ -61,6 +63,7 @@ export function GiftRoomPage() {
           className="button button--primary"
           type="button"
           disabled={isOpening}
+          data-audio-effect="gift"
           onClick={openGift}
         >
           <Gift size={18} />

@@ -31,10 +31,10 @@ service-role ne doivent jamais être ajoutées au projet frontend.
 
 ## Structure
 
-- `src/components` : navigation, neige, compte à rebours et mascotte LYNX.
+- `src/components` : navigation, neige, compte à rebours, mascotte LYNX et contrôles audio.
 - `src/pages` : pages et outils fonctionnels.
 - `src/data` : modèles, surprises et contenu local.
-- `src/lib` : logique métier et configuration Supabase.
+- `src/lib` : logique métier, audio centralisé et configuration Supabase.
 - `src/services` : authentification.
 - `supabase/migrations` : schéma PostgreSQL et règles RLS.
 
@@ -44,10 +44,13 @@ service-role ne doivent jamais être ajoutées au projet frontend.
   production.
 - Ajoute les nouvelles routes dans `src/App.tsx`.
 - Conserve les textes, couleurs et proportions de LYNX cohérents.
+- Conserve la lecture audio conditionnée à un geste utilisateur.
+- Utilise uniquement la boucle originale située dans `public/audio`.
 - Ne stocke aucun secret dans les variables `VITE_*`.
 - Utilise les migrations Supabase pour toute modification de base de données.
 
 ## Déploiement
 
-Le projet est configuré pour Vercel via `vercel.json`. La SPA utilise une
-réécriture vers `index.html`.
+Le dépôt est configuré pour GitHub Pages via `.github/workflows/deploy-pages.yml`.
+Chaque push sur `main` construit et publie la SPA. La configuration Vercel reste
+disponible dans `vercel.json`.

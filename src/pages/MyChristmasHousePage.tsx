@@ -114,10 +114,10 @@ export function MyChristmasHousePage() {
             Couleur
             <input type="color" value={color} onChange={(event) => setColor(event.target.value)} />
           </label>
-          <button className="button button--primary" type="button" onClick={addDecoration}>
+          <button className="button button--primary" type="button" data-audio-effect="bells" onClick={addDecoration}>
             Ajouter la décoration
           </button>
-          <button className="button button--ghost" type="button" onClick={save}>
+          <button className="button button--ghost" type="button" data-audio-effect="confirm" onClick={save}>
             <Save size={17} /> Sauvegarder
           </button>
           <button className="button button--ghost" type="button" onClick={reset}>
@@ -144,6 +144,7 @@ export function MyChristmasHousePage() {
               type="button"
               key={item.id}
               aria-label={`Retirer ${item.label}`}
+              data-audio-effect="bells"
               onClick={() =>
                 setDecorations((previous) => previous.filter((decoration) => decoration.id !== item.id))
               }

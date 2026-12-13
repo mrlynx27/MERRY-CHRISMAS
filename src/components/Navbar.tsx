@@ -48,6 +48,7 @@ export function Navbar() {
           aria-expanded={isOpen}
           aria-controls="mobile-navigation"
           aria-label={isOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+          data-audio-effect={isOpen ? 'close' : 'confirm'}
           onClick={() => setOpenForPath(isOpen ? null : pathname)}
         >
           {isOpen ? <X /> : <Menu />}

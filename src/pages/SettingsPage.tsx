@@ -98,7 +98,7 @@ export function SettingsPage() {
             onChange={(event) => update('showLynx', event.target.checked)}
           />
         </label>
-        <button className="button button--primary" type="button" onClick={save}>
+        <button className="button button--primary" type="button" data-audio-effect="confirm" onClick={save}>
           <Save size={18} /> Sauvegarder
         </button>
         {saved && <p role="status">Préférences enregistrées.</p>}

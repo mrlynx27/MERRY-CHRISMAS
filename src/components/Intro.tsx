@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { christmasAudio } from '../lib/audio'
 
 type IntroProps = {
   onFinish: () => void
@@ -24,7 +25,14 @@ export function Intro({ onFinish }: IntroProps) {
         <span className="intro__mark">CW</span>
         <p>CHRISTMAS WORLD</p>
         <h1>ENTER THE MAGIC OF CHRISTMAS.</h1>
-        <button type="button" onClick={onFinish}>
+        <button
+          type="button"
+          data-audio-effect="enter"
+          onClick={() => {
+            void christmasAudio.unlockFromGesture()
+            onFinish()
+          }}
+        >
           Entrer dans l'univers
         </button>
       </motion.div>

@@ -130,6 +130,7 @@ export function LynxMascot() {
         className={`lynx__button lynx--${animation ?? 'idle'}`}
         type="button"
         aria-label="Interagir avec LYNX"
+        data-audio-effect="magic"
         onClick={interact}
       >
         <span className="lynx__hat">

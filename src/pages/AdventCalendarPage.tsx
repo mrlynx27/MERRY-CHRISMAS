@@ -68,6 +68,7 @@ export function AdventCalendarPage() {
               key={surprise.day}
               disabled={!isAvailable}
               onClick={() => openDay(surprise.day)}
+              data-audio-effect={isAvailable ? 'sparkle' : undefined}
               aria-label={
                 isAvailable
                   ? `Ouvrir la case ${surprise.day}`

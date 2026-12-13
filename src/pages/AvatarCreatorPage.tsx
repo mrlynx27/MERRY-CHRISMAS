@@ -96,7 +96,7 @@ export function AvatarCreatorPage() {
             <span className="avatar-preview__body" />
             <p>{name || 'MON AVATAR'}</p>
           </div>
-          <button className="button button--primary" type="button" onClick={exportAvatar}>
+          <button className="button button--primary" type="button" data-audio-effect="confirm" onClick={exportAvatar}>
             <Download size={18} /> Exporter en PNG
           </button>
           {error && <p className="creator__error" role="alert">{error}</p>}

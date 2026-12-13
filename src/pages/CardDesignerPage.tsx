@@ -223,10 +223,10 @@ export function CardDesignerPage() {
             </div>
           </div>
           <div className="designer__actions">
-            <button type="button" onClick={() => exportCard('png')}>
+            <button type="button" data-audio-effect="confirm" onClick={() => exportCard('png')}>
               <Download /> Export PNG
             </button>
-            <button type="button" onClick={() => exportCard('jpeg')}>
+            <button type="button" data-audio-effect="confirm" onClick={() => exportCard('jpeg')}>
               <Download /> Export JPG
             </button>
           </div>

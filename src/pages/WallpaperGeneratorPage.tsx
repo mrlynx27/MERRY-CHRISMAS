@@ -98,7 +98,7 @@ export function WallpaperGeneratorPage() {
             </div>
             <span className="wallpaper__horizon" />
           </div>
-          <button className="button button--primary" type="button" onClick={exportWallpaper}>
+          <button className="button button--primary" type="button" data-audio-effect="confirm" onClick={exportWallpaper}>
             <Download size={18} /> Exporter en PNG
           </button>
           {error && <p className="creator__error" role="alert">{error}</p>}

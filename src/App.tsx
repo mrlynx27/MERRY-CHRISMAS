@@ -19,6 +19,8 @@ import { ProfilePage } from './pages/ProfilePage'
 import { SettingsPage } from './pages/SettingsPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { SectionPage } from './pages/SectionPage'
+import { AudioControl } from './components/AudioControl'
+import { AudioInteractionBridge } from './components/AudioInteractionBridge'
 
 type SectionConfig = {
   title: string
@@ -170,6 +172,8 @@ function App() {
         {showIntro && <Intro onFinish={finishIntro} />}
       </AnimatePresence>
       <Navbar />
+      <AudioInteractionBridge />
+      <AudioControl />
       <LynxMascot key={pathname} />
       <ScrollToTop />
       <Routes>

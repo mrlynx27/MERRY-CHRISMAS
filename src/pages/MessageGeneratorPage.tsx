@@ -115,7 +115,7 @@ export function MessageGeneratorPage() {
             Prénom facultatif
             <input value={firstName} onChange={(event) => setFirstName(event.target.value)} />
           </label>
-          <button className="button button--primary" type="button" onClick={generate}>
+          <button className="button button--primary" type="button" data-audio-effect="confirm" onClick={generate}>
             <RefreshCw size={18} /> Générer une proposition
           </button>
         </section>
