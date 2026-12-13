@@ -146,6 +146,8 @@ const sections: Record<string, SectionConfig> = {
   },
 }
 
+const INTRO_STORAGE_KEY = 'christmas-world-intro-v2'
+
 function ScrollToTop() {
   const { pathname } = useLocation()
 
@@ -166,12 +168,12 @@ function App() {
       (import.meta.env.BASE_URL === '/' ? '/' : import.meta.env.BASE_URL)
     return (
       isMainPage &&
-      window.localStorage.getItem('christmas-world-intro') !== 'skipped'
+      window.localStorage.getItem(INTRO_STORAGE_KEY) !== 'skipped'
     )
   })
 
   const finishIntro = () => {
-    window.localStorage.setItem('christmas-world-intro', 'skipped')
+    window.localStorage.setItem(INTRO_STORAGE_KEY, 'skipped')
     setShowIntro(false)
   }
 
