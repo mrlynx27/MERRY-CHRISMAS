@@ -1,0 +1,9 @@
+{
+  "name": "CHRISTMAS WORLD",
+  "short_name": "Christmas World",
+  "description": "Enter the Magic of Christmas.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101B2B",
+  "theme_color": "#102B24"
+}
